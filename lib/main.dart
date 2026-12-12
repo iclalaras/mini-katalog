@@ -1,7 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import 'models/product.dart';
 import 'screens/catalog_screen.dart';
 import 'screens/product_screen.dart';
 
@@ -27,12 +26,7 @@ class MiniKatalogApp extends StatelessWidget {
         overscroll: false,
       ),
       home: const CatalogScreen(),
-      routes: {
-        '/product': (context) {
-          final product = ModalRoute.of(context)!.settings.arguments as Product;
-          return ProductScreen(product: product);
-        },
-      },
+      routes: {'/detay': (context) => const ProductScreen()},
     );
   }
 }
