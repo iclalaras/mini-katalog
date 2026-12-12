@@ -37,7 +37,7 @@ Birden fazla cihaz bağlıysa `flutter devices` ile cihaz kimliklerini listeleyi
 
 ## Proje yapısı ve testler
 
-[Ürün modeli](lib/models/product.dart) yerel JSON kayıtlarını Dart nesnelerine dönüştürür. [Keşfet, ürün detayı ve sepet ekranları](lib/screens/) Flutter’ın Material bileşenleriyle oluşturulmuştur. Seçilen ürün detay sayfasına `Navigator` ile aktarılır. Sepet oturum boyunca bellekte tutulur ve ürün adedi `setState` ile güncellenir.
+[Ürün modeli](lib/models/product.dart) yerel JSON kayıtlarını Dart nesnelerine dönüştürür. [Keşfet, ürün detayı ve sepet ekranları](lib/screens/) Flutter’ın Material bileşenleriyle oluşturulmuştur. Bir ürün kartına dokunulduğunda `Navigator.pushNamed`, seçilen ürünü `arguments: product` ile `/detay` rotasına gönderir. Ürün detayı ekranı bu veriyi `ModalRoute.of(context)!.settings.arguments` üzerinden okur. Sepet oturum boyunca bellekte tutulur ve ürün adedi `setState` ile güncellenir.
 
 `flutter analyze` ile kodu denetleyebilir, `flutter test` ile ürün verilerini, yerel görselleri, sayfalamayı, filtrelemeyi ve sepet akışını sınayabilirsiniz.
 
