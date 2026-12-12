@@ -24,7 +24,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
     // Detay sayfası, kullanıcı sepete eklediğinde true döndürür.
     final added = await Navigator.pushNamed<bool>(
       context,
-      '/product',
+      '/detay',
       arguments: product,
     );
     if (added == true && mounted) {

@@ -4,12 +4,11 @@ import 'package:flutter/material.dart';
 import '../models/product.dart';
 
 class ProductScreen extends StatelessWidget {
-  const ProductScreen({super.key, required this.product});
-
-  final Product product;
+  const ProductScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final product = ModalRoute.of(context)!.settings.arguments as Product;
     final heading = Theme.of(context).textTheme.titleMedium;
     return Scaffold(
       appBar: AppBar(title: const Text('Ürün detayı')),
