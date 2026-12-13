@@ -1,46 +1,32 @@
 # Mini Katalog Uygulaması
 
-Mini Katalog, 20 teknoloji ürününü çevrimdışı keşfedebileceğiniz bir Flutter uygulamasıdır. Katalogda ürün arayabilir, kategoriye göre filtreleyebilir, teknik özellikleri inceleyebilir ve örnek bir alışveriş sepeti oluşturabilirsiniz.
+Flutter ile hazırlanmış, çevrimdışı çalışan bir teknoloji kataloğu. Software Persona ve TNC Group mobil uygulama geliştirme eğitimi kapsamında geliştirildi.
 
-## Uygulamadan ekranlar
+Ana sayfada **Ürünleri gör** düğmesi kataloğu açar. Keşfet ekranında 20 ürün arasında arama yapabilir veya bir kategori seçebilirsiniz. Ürünler her sayfada dört kart hâlinde gösterilir. Bir karta dokununca ürünün açıklaması, fiyatı ve teknik özellikleri açılır.
 
-### Ürün keşfetme
+**Sepete ekle** düğmesi Keşfet’e döner. Çanta simgesindeki sayı sepetteki ürün adedidir. Sepetteki eksi düğmesi bir ürünü çıkarır. **Sepeti tamamla** örnek siparişi bitirip sepeti boşaltır.
 
-Keşfet ekranı ürünleri dörderli sayfalar hâlinde gösterir. Arama ve kategori filtresi tüm katalogda çalışır. Bir karta dokunduğunuzda ürünün fotoğrafı, açıklaması, teknik özellikleri ve fiyatı açılır.
+## Ekran görüntüleri
 
-| Keşfet | Ürün detayı |
-| --- | --- |
-| [<img src="docs/screenshots/1-kesfet.png" alt="Keşfet ekranında arama alanı, Gift Store banner’ı ve dört ürün kartı" width="240">](docs/screenshots/1-kesfet.png) | [<img src="docs/screenshots/2-urun-detayi.png" alt="AirPods Pro ürününün açıklaması, teknik özellikleri, fiyatı ve Sepete ekle düğmesi" width="240">](docs/screenshots/2-urun-detayi.png) |
-
-### Sepet
-
-**Sepete ekle** düğmesi sizi Keşfet ekranına döndürür ve sağ üstteki çanta simgesinde ürün adedini gösterir. Çantaya dokunarak sepeti açabilir, eksi düğmesiyle bir ürünü çıkarabilirsiniz. **Sepeti tamamla** örnek siparişi tamamlayıp sepeti boşaltır.
-
-| Ürün eklendiğinde | Sepetteki ürün | Sipariş tamamlandığında |
+| Ana sayfa | Keşfet | Ürün detayı |
 | --- | --- | --- |
-| [<img src="docs/screenshots/3-sepete_urun_ekleme.png" alt="Ürün eklendikten sonra Keşfet ekranında 1 gösteren çanta simgesi" width="220">](docs/screenshots/3-sepete_urun_ekleme.png) | [<img src="docs/screenshots/4-urun_eklenmis_sepet.png" alt="Sepette AirPods Pro, fiyatı ve ürünü çıkarma düğmesi" width="220">](docs/screenshots/4-urun_eklenmis_sepet.png) | [<img src="docs/screenshots/5-onaylanmis_sepet.png" alt="Sipariş simülasyonu tamamlandı mesajı ve boş sepet" width="220">](docs/screenshots/5-onaylanmis_sepet.png) |
+| [<img src="docs/screenshots/0-ana-sayfa.png" alt="Ana sayfa ve Ürünleri gör düğmesi" width="200">](docs/screenshots/0-ana-sayfa.png) | [<img src="docs/screenshots/1-kesfet.png" alt="Arama ve ürün kartları" width="200">](docs/screenshots/1-kesfet.png) | [<img src="docs/screenshots/2-urun-detayi.png" alt="AirPods Pro ürün detayı" width="200">](docs/screenshots/2-urun-detayi.png) |
+
+| Sepete ekleme | Dolu sepet | Tamamlanan sepet |
+| --- | --- | --- |
+| [<img src="docs/screenshots/3-sepete-urun-ekleme.png" alt="Sepet sayacı" width="200">](docs/screenshots/3-sepete-urun-ekleme.png) | [<img src="docs/screenshots/4-urun-eklenmis-sepet.png" alt="Sepetteki ürün" width="200">](docs/screenshots/4-urun-eklenmis-sepet.png) | [<img src="docs/screenshots/5-onaylanmis-sepet.png" alt="Sipariş sonrası boş sepet" width="200">](docs/screenshots/5-onaylanmis-sepet.png) |
 
 ## Android’de çalıştırma
 
-Proje **Flutter 3.50.2** ve **Dart 3.14.2** ile geliştirildi ve Pixel 7 Android emülatöründe test edildi.
-
-1. Flutter SDK ve Android SDK kurulu bir bilgisayarda proje klasörünü açın.
-2. Android Studio’da **Device Manager** üzerinden bir emülatör başlatın veya USB hata ayıklaması açık bir Android cihaz bağlayın.
-3. Proje klasöründe aşağıdaki komutları çalıştırın.
+Kullanılan sürümler Flutter **3.50.2** ve Dart **3.14.2**. Android Studio’dan bir emülatör başlatın. Flutter ve Android SDK kurulu bilgisayarda, proje klasöründe şu komutları çalıştırın.
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-Birden fazla cihaz bağlıysa `flutter devices` ile cihaz kimliklerini listeleyip `flutter run -d CIHAZ_KIMLIGI` ile hedefi seçebilirsiniz.
+## Kod ve veriler
 
-## Proje yapısı ve testler
-
-[Ürün modeli](lib/models/product.dart) yerel JSON kayıtlarını Dart nesnelerine dönüştürür. [Keşfet, ürün detayı ve sepet ekranları](lib/screens/) Flutter’ın Material bileşenleriyle oluşturulmuştur. Bir ürün kartına dokunulduğunda `Navigator.pushNamed`, seçilen ürünü `arguments: product` ile `/detay` rotasına gönderir. Ürün detayı ekranı bu veriyi `ModalRoute.of(context)!.settings.arguments` üzerinden okur. Sepet oturum boyunca bellekte tutulur ve ürün adedi `setState` ile güncellenir.
-
-`flutter analyze` ile kodu denetleyebilir, `flutter test` ile ürün verilerini, yerel görselleri, sayfalamayı, filtrelemeyi ve sepet akışını sınayabilirsiniz.
-
-## Proje hakkında
-
-Mini Katalog, Software Persona ve TNC Group’un mobil uygulama geliştirme eğitimi kapsamında geliştirildi. Ürün kayıtları, fotoğraflar ve Gift Store banner’ı WANTAPI’nin eğitim verilerinden alınmıştır ve uygulamayla birlikte gelir. [Ürün verileri](https://wantapi.com/products.php) · [Gift Store banner’ı](https://wantapi.com/assets/banner.png)
+- `lib/main.dart` ilk ekranı ve `/detay` rotasını tanımlar. Keşfet ekranı seçilen ürünü `Navigator.pushNamed` ile gönderir. Detay ekranı ürünü `ModalRoute.of(context)!.settings.arguments` ile alır.
+- `assets/data/products.json` WANTAPI’nin verdiği ürün kayıtlarını içerir. Uygulama fotoğrafları ve banner’ı `assets/images/` klasöründen okur. [Ürün verileri](https://wantapi.com/products.php) · [Gift Store banner’ı](https://wantapi.com/assets/banner.png)
+- `flutter test` ile ürün verilerini ve ana sayfadan sepete kadar olan akışı kontrol edebilirsiniz.
