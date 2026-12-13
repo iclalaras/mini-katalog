@@ -39,11 +39,19 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.runAsync(() async {
-      await tester.pumpWidget(const MiniKatalogApp());
-      await loadProducts();
-    });
+    Future<void> openCatalog() async {
+      await tester.runAsync(() async {
+        await tester.tap(find.text('Ürünleri gör'));
+        await tester.pump();
+        await loadProducts();
+      });
+      await tester.pumpAndSettle();
+    }
+
+    await tester.pumpWidget(const MiniKatalogApp());
     await tester.pumpAndSettle();
+    expect(find.text('Kataloğa hoş geldiniz'), findsOneWidget);
+    await openCatalog();
     expect(find.bySemanticsLabel('Gift Store'), findsOneWidget);
     expect(find.text('AirPods Pro (2nd Gen)'), findsOneWidget);
     expect(find.widgetWithText(Badge, '0'), findsOneWidget);
@@ -118,6 +126,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.widgetWithText(Badge, '${i + 1}'), findsOneWidget);
     }
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Ürünleri gör'), findsOneWidget);
+    await openCatalog();
+    expect(find.widgetWithText(Badge, '2'), findsOneWidget);
     await tester.tap(find.byTooltip('Sepeti aç'));
     await tester.pumpAndSettle();
     expect(find.text('iPhone 15 Pro'), findsNWidgets(2));

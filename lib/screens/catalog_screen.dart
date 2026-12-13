@@ -6,7 +6,9 @@ import '../models/product.dart';
 import 'cart_screen.dart';
 
 class CatalogScreen extends StatefulWidget {
-  const CatalogScreen({super.key});
+  const CatalogScreen({super.key, required this.cart});
+
+  final List<Product> cart;
 
   @override
   State<CatalogScreen> createState() => _CatalogScreenState();
@@ -14,7 +16,6 @@ class CatalogScreen extends StatefulWidget {
 
 class _CatalogScreenState extends State<CatalogScreen> {
   final products = loadProducts();
-  final cart = <Product>[];
   static const pageSize = 4;
   int page = 0;
   String query = '';
@@ -28,7 +29,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       arguments: product,
     );
     if (added == true && mounted) {
-      setState(() => cart.add(product));
+      setState(() => widget.cart.add(product));
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('${product.name} sepete eklendi.'),
@@ -51,8 +52,8 @@ class _CatalogScreenState extends State<CatalogScreen> {
             tooltip: 'Sepeti aç',
             icon: Badge(
               label: Text(
-                '${cart.length}',
-                semanticsLabel: 'Sepette ${cart.length} ürün',
+                '${widget.cart.length}',
+                semanticsLabel: 'Sepette ${widget.cart.length} ürün',
               ),
               child: const Icon(Icons.shopping_bag_outlined),
             ),
@@ -60,7 +61,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               await Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (context) => CartScreen(cart: cart),
+                  builder: (context) => CartScreen(cart: widget.cart),
                 ),
               );
               // Sepetten dönünce çıkarılan ürünleri de sayıya yansıt.
@@ -158,41 +159,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
               ],
               if (category != 'Tümü')
                 Text('$category · ${results.length} ürün'),
-              Expanded(
-                child: results.isEmpty
-                    ? const Center(
-                        child: Text('Aramana uygun ürün bulunamadı.'),
-                      )
-                    : LayoutBuilder(
-                        builder: (context, gridBounds) {
-                          final rowHeight = (gridBounds.maxHeight - 8) / 2;
-                          // Dar ekranda ya da büyük yazıda kartların içeriği okunabilsin.
-                          final minHeight =
-                              MediaQuery.textScalerOf(context).scale(90) + 56;
-                          return GridView.builder(
-                            key: ValueKey(page),
-                            primary: false,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  crossAxisSpacing: 8,
-                                  mainAxisSpacing: 8,
-                                  mainAxisExtent: rowHeight < minHeight
-                                      ? minHeight
-                                      : rowHeight,
-                                ),
-                            itemCount: visibleProducts.length,
-                            itemBuilder: (context, index) {
-                              final product = visibleProducts[index];
-                              return _ProductCard(
-                                product: product,
-                                onTap: () => openProduct(product),
-                              );
-                            },
-                          );
-                        },
-                      ),
-              ),
+              Expanded(child: buildGrid(visibleProducts)),
               if (pageCount > 1)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -216,6 +183,36 @@ class _CatalogScreenState extends State<CatalogScreen> {
           );
         },
       ),
+    );
+  }
+
+  Widget buildGrid(List<Product> items) {
+    if (items.isEmpty) {
+      return const Center(child: Text('Aramana uygun ürün bulunamadı.'));
+    }
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final rowHeight = (bounds.maxHeight - 8) / 2;
+        final minHeight = MediaQuery.textScalerOf(context).scale(90) + 56;
+        return GridView.builder(
+          key: ValueKey(page),
+          primary: false,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 8,
+            mainAxisSpacing: 8,
+            mainAxisExtent: rowHeight < minHeight ? minHeight : rowHeight,
+          ),
+          itemCount: items.length,
+          itemBuilder: (context, index) {
+            final product = items[index];
+            return _ProductCard(
+              product: product,
+              onTap: () => openProduct(product),
+            );
+          },
+        );
+      },
     );
   }
 }
