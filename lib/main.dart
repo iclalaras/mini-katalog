@@ -1,7 +1,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import 'screens/catalog_screen.dart';
+import 'screens/home_screen.dart';
 import 'screens/product_screen.dart';
 
 void main() {
@@ -25,7 +25,7 @@ class MiniKatalogApp extends StatelessWidget {
       scrollBehavior: const MaterialScrollBehavior().copyWith(
         overscroll: false,
       ),
-      home: const CatalogScreen(),
+      home: const HomeScreen(),
       routes: {'/detay': (context) => const ProductScreen()},
     );
   }
