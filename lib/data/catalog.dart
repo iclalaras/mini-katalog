@@ -12,7 +12,7 @@ Future<List<Product>> loadProducts() async {
     products.add(Product.fromJson(row));
   }
 
-  // Örnek Keşfet ekranı AirPods ve HomePod kartlarıyla başlıyor.
+  // Ses ürünlerini önce göster.
   return [
     ...products.where((product) => product.category == 'Ses'),
     ...products.where((product) => product.category != 'Ses'),

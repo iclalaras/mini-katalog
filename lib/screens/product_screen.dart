@@ -1,4 +1,3 @@
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
@@ -14,7 +13,7 @@ class ProductScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Ürün detayı')),
       body: ListView(
         children: [
-          Image.asset(product.imageAsset, height: 300, fit: BoxFit.cover),
+          Image.asset(product.image, height: 300, fit: BoxFit.cover),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(

@@ -45,19 +45,22 @@ class Product {
     };
   }
 
-  String get imageAsset {
-    final filename = image.split('/').last.replaceAll('.png', '.jpg');
-    return 'assets/images/$filename';
-  }
-
-  // Eğitim verisinde kategori alanı yok. Ürün ailesini adından buluyoruz.
   String get category {
-    if (name.startsWith('iPhone')) return 'Telefon';
-    if (name.startsWith('Mac') || name.startsWith('iMac')) return 'Bilgisayar';
-    if (name.startsWith('iPad')) return 'Tablet';
-    if (name.startsWith('Apple Watch') || name.startsWith('Apple Vision'))
+    if (name.startsWith('iPhone')) {
+      return 'Telefon';
+    }
+    if (name.startsWith('Mac') || name.startsWith('iMac')) {
+      return 'Bilgisayar';
+    }
+    if (name.startsWith('iPad')) {
+      return 'Tablet';
+    }
+    if (name.startsWith('Apple Watch') || name.startsWith('Apple Vision')) {
       return 'Giyilebilir';
-    if (name.startsWith('AirPods') || name.startsWith('HomePod')) return 'Ses';
+    }
+    if (name.startsWith('AirPods') || name.startsWith('HomePod')) {
+      return 'Ses';
+    }
     return 'Diğer';
   }
 }

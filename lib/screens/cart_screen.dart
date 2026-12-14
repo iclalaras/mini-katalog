@@ -1,4 +1,3 @@
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
@@ -39,7 +38,7 @@ class _CartScreenState extends State<CartScreen> {
                 final product = cart[index];
                 return ListTile(
                   leading: Image.asset(
-                    product.imageAsset,
+                    product.image,
                     width: 56,
                     height: 56,
                     fit: BoxFit.cover,

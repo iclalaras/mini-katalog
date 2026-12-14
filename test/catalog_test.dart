@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +20,7 @@ void main() {
       final product = byId[row['id']]!;
       expect(product.toJson(), row);
       expect(
-        (await rootBundle.load(product.imageAsset)).lengthInBytes,
+        (await rootBundle.load(product.image)).lengthInBytes,
         greaterThan(0),
       );
     }

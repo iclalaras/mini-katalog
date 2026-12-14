@@ -1,4 +1,3 @@
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -15,14 +14,13 @@ class CatalogScreen extends StatefulWidget {
 }
 
 class _CatalogScreenState extends State<CatalogScreen> {
-  final products = loadProducts();
+  final productsFuture = loadProducts();
   static const pageSize = 4;
   int page = 0;
   String query = '';
   String category = 'Tümü';
 
   Future<void> openProduct(Product product) async {
-    // Detay sayfası, kullanıcı sepete eklediğinde true döndürür.
     final added = await Navigator.pushNamed<bool>(
       context,
       '/detay',
@@ -64,20 +62,23 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   builder: (context) => CartScreen(cart: widget.cart),
                 ),
               );
-              // Sepetten dönünce çıkarılan ürünleri de sayıya yansıt.
-              if (mounted) setState(() {});
+              if (mounted) {
+                setState(() {});
+              }
             },
           ),
         ],
       ),
       body: SafeArea(
         child: FutureBuilder<List<Product>>(
-          future: products,
+          future: productsFuture,
           builder: (context, snapshot) {
-            if (snapshot.hasError)
+            if (snapshot.hasError) {
               return const Center(child: Text('Katalog yüklenemedi.'));
-            if (!snapshot.hasData)
+            }
+            if (!snapshot.hasData) {
               return const Center(child: CircularProgressIndicator());
+            }
             return buildCatalog(snapshot.data!);
           },
         ),
@@ -110,7 +111,6 @@ class _CatalogScreenState extends State<CatalogScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: LayoutBuilder(
         builder: (context, bounds) {
-          // Klavye açıldığında arama ve sonuçlar için yer bırak.
           final compact = bounds.maxHeight < 330;
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -235,7 +235,7 @@ class _ProductCard extends StatelessWidget {
           children: [
             Expanded(
               child: Image.asset(
-                product.imageAsset,
+                product.image,
                 fit: BoxFit.cover,
                 cacheWidth: 480,
               ),

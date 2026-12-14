@@ -1,32 +1,28 @@
 # Mini Katalog Uygulaması
 
-Flutter ile hazırlanmış, çevrimdışı çalışan bir teknoloji kataloğu. Software Persona ve TNC Group mobil uygulama geliştirme eğitimi kapsamında geliştirildi.
+Software Persona ve TNC Group’un mobil uygulama geliştirme eğitimi için Flutter ile hazırladığım bir ürün kataloğu.
 
-Ana sayfada **Ürünleri gör** düğmesi kataloğu açar. Keşfet ekranında 20 ürün arasında arama yapabilir veya bir kategori seçebilirsiniz. Ürünler her sayfada dört kart hâlinde gösterilir. Bir karta dokununca ürünün açıklaması, fiyatı ve teknik özellikleri açılır.
+Ana sayfadan **Ürünleri gör** düğmesiyle kataloğa geçiliyor. Keşfet ekranında ürünleri isme veya kategoriye göre arayabilir, bir ürüne dokunup özelliklerini inceleyebilir ve sepete ekleyebilirsiniz. Sepet örnek amaçlıdır, gerçek sipariş oluşturmaz.
 
-**Sepete ekle** düğmesi Keşfet’e döner. Çanta simgesindeki sayı sepetteki ürün adedidir. Sepetteki eksi düğmesi bir ürünü çıkarır. **Sepeti tamamla** örnek siparişi bitirip sepeti boşaltır.
+[WANTAPI ürün verileri](https://wantapi.com/products.php), ürün fotoğrafları ve [Gift Store görseli](https://wantapi.com/assets/banner.png) uygulamanın içinde yer alıyor. Bu sayede 20 ürünü internet bağlantısı olmadan da görebilirsiniz.
 
-## Ekran görüntüleri
+## Çalıştırma
 
-| Ana sayfa | Keşfet | Ürün detayı |
-| --- | --- | --- |
-| [<img src="docs/screenshots/0-ana-sayfa.png" alt="Ana sayfa ve Ürünleri gör düğmesi" width="200">](docs/screenshots/0-ana-sayfa.png) | [<img src="docs/screenshots/1-kesfet.png" alt="Arama ve ürün kartları" width="200">](docs/screenshots/1-kesfet.png) | [<img src="docs/screenshots/2-urun-detayi.png" alt="AirPods Pro ürün detayı" width="200">](docs/screenshots/2-urun-detayi.png) |
+Flutter 3.50.2 ve Dart 3.14.2 kullandım.
 
-| Sepete ekleme | Dolu sepet | Tamamlanan sepet |
-| --- | --- | --- |
-| [<img src="docs/screenshots/3-sepete-urun-ekleme.png" alt="Sepet sayacı" width="200">](docs/screenshots/3-sepete-urun-ekleme.png) | [<img src="docs/screenshots/4-urun-eklenmis-sepet.png" alt="Sepetteki ürün" width="200">](docs/screenshots/4-urun-eklenmis-sepet.png) | [<img src="docs/screenshots/5-onaylanmis-sepet.png" alt="Sipariş sonrası boş sepet" width="200">](docs/screenshots/5-onaylanmis-sepet.png) |
-
-## Android’de çalıştırma
-
-Kullanılan sürümler Flutter **3.50.2** ve Dart **3.14.2**. Android Studio’dan bir emülatör başlatın. Flutter ve Android SDK kurulu bilgisayarda, proje klasöründe şu komutları çalıştırın.
+Android emülatörünü açın. Proje klasöründe sırasıyla şu komutları çalıştırın.
 
 ```sh
 flutter pub get
 flutter run
 ```
 
-## Kod ve veriler
+## Ekran görüntüleri
 
-- `lib/main.dart` ilk ekranı ve `/detay` rotasını tanımlar. Keşfet ekranı seçilen ürünü `Navigator.pushNamed` ile gönderir. Detay ekranı ürünü `ModalRoute.of(context)!.settings.arguments` ile alır.
-- `assets/data/products.json` WANTAPI’nin verdiği ürün kayıtlarını içerir. Uygulama fotoğrafları ve banner’ı `assets/images/` klasöründen okur. [Ürün verileri](https://wantapi.com/products.php) · [Gift Store banner’ı](https://wantapi.com/assets/banner.png)
-- `flutter test` ile ürün verilerini ve ana sayfadan sepete kadar olan akışı kontrol edebilirsiniz.
+| Ana sayfa | Keşfet | Ürün detayı |
+| --- | --- | --- |
+| ![Ana sayfa](docs/screenshots/0-ana-sayfa.png) | ![Keşfet](docs/screenshots/1-kesfet.png) | ![Ürün detayı](docs/screenshots/2-urun-detayi.png) |
+
+| Sepete ekleme | Sepet | Sipariş sonrası |
+| --- | --- | --- |
+| ![Sepet sayacı](docs/screenshots/3-sepete-urun-ekleme.png) | ![Dolu sepet](docs/screenshots/4-urun-eklenmis-sepet.png) | ![Boş sepet](docs/screenshots/5-onaylanmis-sepet.png) |
